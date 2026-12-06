@@ -1,0 +1,16 @@
+{
+  "name": "pqc-tls-check",
+  "version": "1.0.0",
+  "description": "Check whether a TLS server (HTTPS, SMTP STARTTLS, any TLS port) accepts post-quantum hybrid ML-KEM key exchange. No dependencies.",
+  "keywords": ["post-quantum", "pqc", "ml-kem", "tls", "x25519mlkem768", "smtp", "starttls", "cryptography", "quantum-safe", "security"],
+  "homepage": "https://www.cryptagion.io/tls-quantum-checker",
+  "repository": { "type": "git", "url": "git+https://github.com/Cryptagion-io/pqc-tls-check.git" },
+  "bugs": { "url": "https://github.com/Cryptagion-io/pqc-tls-check/issues" },
+  "license": "MIT",
+  "author": "KOR IT SAS (CRYPTAGION) <https://www.cryptagion.io>",
+  "bin": { "pqc-tls-check": "bin/pqc-tls-check.js" },
+  "main": "lib/check.js",
+  "files": ["bin/", "lib/", "README.md", "LICENSE"],
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node test/test.js" }
+}

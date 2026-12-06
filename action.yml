@@ -1,0 +1,67 @@
+name: Post-quantum TLS check (ML-KEM)
+description: Check that your servers accept post-quantum hybrid ML-KEM key exchange, and that TLS 1.0/1.1 are off.
+author: CRYPTAGION (KOR IT SAS)
+branding:
+  icon: shield
+  color: blue
+inputs:
+  hosts:
+    description: Hosts to check, as host or host:port (default port 443), separated by spaces, commas or new lines.
+    required: false
+    default: ''
+  smtp-hosts:
+    description: Mail servers to check with SMTP STARTTLS (default port 25). GitHub-hosted runners block outbound port 25, so use a self-hosted runner for these.
+    required: false
+    default: ''
+  require-hybrid:
+    description: Fail when a host does not accept hybrid ML-KEM.
+    required: false
+    default: 'true'
+  fail-on-legacy:
+    description: Fail when a host still accepts TLS 1.0 or 1.1.
+    required: false
+    default: 'false'
+  node-version:
+    description: Node.js version used to run the check (24 or later, for OpenSSL 3.5 and ML-KEM).
+    required: false
+    default: '24'
+outputs:
+  result:
+    description: Path of a JSON file with the full results.
+    value: ${{ steps.check.outputs.result }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - id: check
+      shell: bash
+      env:
+        HOSTS: ${{ inputs.hosts }}
+        SMTP_HOSTS: ${{ inputs.smtp-hosts }}
+        REQUIRE_HYBRID: ${{ inputs.require-hybrid }}
+        FAIL_ON_LEGACY: ${{ inputs.fail-on-legacy }}
+        CLI: ${{ github.action_path }}/bin/pqc-tls-check.js
+      run: |
+        set -u
+        flags=()
+        [ "$REQUIRE_HYBRID" = "true" ] && flags+=(--require-hybrid)
+        [ "$FAIL_ON_LEGACY" = "true" ] && flags+=(--fail-on-legacy)
+        web=$(echo "$HOSTS" | tr ',' ' ' | xargs)
+        mail=$(echo "$SMTP_HOSTS" | tr ',' ' ' | xargs)
+        if [ -z "$web" ] && [ -z "$mail" ]; then
+          echo "::error::Give at least one host in 'hosts' or 'smtp-hosts'."; exit 2
+        fi
+        out="$RUNNER_TEMP/pqc-tls-check.json"
+        status=0
+        # $web and $mail unquoted on purpose: one argument per host
+        if [ -n "$web" ]; then
+          node "$CLI" "${flags[@]}" --json --summary "$GITHUB_STEP_SUMMARY" $web > "$RUNNER_TEMP/web.json" || status=$?
+        else echo '[]' > "$RUNNER_TEMP/web.json"; fi
+        if [ -n "$mail" ]; then
+          node "$CLI" "${flags[@]}" --smtp --json --summary "$GITHUB_STEP_SUMMARY" $mail > "$RUNNER_TEMP/mail.json" || status=$?
+        else echo '[]' > "$RUNNER_TEMP/mail.json"; fi
+        node -e 'const fs=require("fs");const [o,...f]=process.argv.slice(1);fs.writeFileSync(o,JSON.stringify(f.flatMap(x=>JSON.parse(fs.readFileSync(x))),null,1))' "$out" "$RUNNER_TEMP/web.json" "$RUNNER_TEMP/mail.json"
+        echo "result=$out" >> "$GITHUB_OUTPUT"
+        exit $status
