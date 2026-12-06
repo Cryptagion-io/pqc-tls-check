@@ -1,5 +1,9 @@
 # pqc-tls-check
 
+[![npm](https://img.shields.io/npm/v/pqc-tls-check)](https://www.npmjs.com/package/pqc-tls-check)
+[![test](https://github.com/Cryptagion-io/pqc-tls-check/actions/workflows/test.yml/badge.svg)](https://github.com/Cryptagion-io/pqc-tls-check/actions/workflows/test.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 Does your server accept **post-quantum key exchange**? `pqc-tls-check` tells you whether a TLS
 server (a website, an API, a mail server with STARTTLS, any TLS port) negotiates the hybrid
 **ML-KEM** groups standardised in FIPS 203 and used by browsers since 2024
@@ -124,6 +128,8 @@ use this code, on the same sample of 380 large European organisations. Anyone ca
 Made by [CRYPTAGION](https://www.cryptagion.io) (KOR IT SAS, Bordeaux, France), the
 cryptographic inventory for post-quantum migration. TLS is one layer; your code, certificates,
 keys and dependencies are the rest: [cryptographic inventory](https://www.cryptagion.io/).
+
+To cite it, use "Cite this repository" on GitHub (from `CITATION.cff`).
 
 Issues and pull requests are welcome. Please report security problems privately to
 security@cryptagion.io.

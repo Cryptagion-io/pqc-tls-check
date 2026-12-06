@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use pqc-tls-check in research, please cite it as below."
+title: "pqc-tls-check: check whether a TLS server accepts post-quantum hybrid ML-KEM key exchange"
+type: software
+authors:
+  - family-names: Korsi
+    given-names: Ali
+    affiliation: "KOR IT SAS (CRYPTAGION)"
+version: 1.0.1
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/Cryptagion-io/pqc-tls-check"
+url: "https://www.cryptagion.io/tls-quantum-checker"
+keywords:
+  - post-quantum cryptography
+  - ML-KEM
+  - FIPS 203
+  - TLS
+  - SMTP
+  - STARTTLS
