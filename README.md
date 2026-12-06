@@ -3,6 +3,7 @@
 [![npm](https://img.shields.io/npm/v/pqc-tls-check)](https://www.npmjs.com/package/pqc-tls-check)
 [![test](https://github.com/Cryptagion-io/pqc-tls-check/actions/workflows/test.yml/badge.svg)](https://github.com/Cryptagion-io/pqc-tls-check/actions/workflows/test.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24891951.svg)](https://doi.org/10.5281/zenodo.24891951)
 
 Does your server accept **post-quantum key exchange**? `pqc-tls-check` tells you whether a TLS
 server (a website, an API, a mail server with STARTTLS, any TLS port) negotiates the hybrid
